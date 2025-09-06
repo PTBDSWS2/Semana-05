@@ -1,0 +1,16 @@
+{% extends "menu.html" %}
+
+{% block page_content %}
+    <header>
+        <h1>Hello, {% if name %}{{ name }}{% else %}Stranger{% endif %}!</h1>
+        <hr>
+    </header>
+    <div class="form-group required">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.name.label(class_="control-label") }}
+            {{ form.name(class_='form-control') }}
+            {{ form.submit(class_="btn btn-default") }}
+        </form>
+    </div>
+{% endblock %}
